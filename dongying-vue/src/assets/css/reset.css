@@ -1,0 +1,31 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+html{font-family:var(--app-font-sans)}
+button,input,textarea,select,option,optgroup{font-family:inherit}
+code,kbd,samp,pre{font-family:var(--app-font-mono)}
+body{
+  font:14px/1.65 var(--app-font-sans);
+  color:var(--txt); background:var(--bg-0);
+  background-image:
+    radial-gradient(1200px 700px at 15% -10%, rgba(41,98,255,.20), transparent 60%),
+    radial-gradient(1000px 600px at 100% 0%, rgba(34,211,238,.12), transparent 55%),
+    linear-gradient(180deg,#04091c 0%,#061029 40%,#04091c 100%);
+  overflow:hidden;
+}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:rgba(90,150,220,.45);border-radius:5px;border:2px solid rgba(6,14,36,.9)}
+::-webkit-scrollbar-thumb:hover{background:rgba(120,180,255,.75)}
+::-webkit-scrollbar-track{background:rgba(255,255,255,.04)}
+::-webkit-scrollbar-corner{background:transparent}
+*{scrollbar-width:thin;scrollbar-color:rgba(90,150,220,.5) rgba(255,255,255,.05)}
+
+/* Chrome/Safari 自动填充会强制刷成浅蓝底黑字，在深色输入框上是一块白斑。
+   背景只绘制到文字范围 + 无限延迟背景过渡，保留控件自身的半透明底色。 */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active{
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:currentColor;caret-color:currentColor;
+  transition:background-color 600000s 0s
+}

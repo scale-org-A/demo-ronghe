@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "name": "流程 3 没有报备计划的无人机",
+  "duration": 5,
+  "sites": [
+    {
+      "id": "acceptance-site",
+      "name": "流程 1-7 模拟设备组",
+      "x": 450,
+      "y": 300,
+      "devices": [
+        {
+          "id": "acceptance-radar",
+          "name": "流程验收雷达",
+          "kind": "radar",
+          "health": "正常",
+          "heartbeat": "持续上报",
+          "interval": 1
+        },
+        {
+          "id": "acceptance-5ga",
+          "name": "流程验收 5G-A",
+          "kind": "5ga",
+          "health": "正常",
+          "heartbeat": "持续上报",
+          "interval": 1
+        },
+        {
+          "id": "acceptance-eo",
+          "name": "流程验收光电",
+          "kind": "eo",
+          "health": "正常",
+          "heartbeat": "持续上报",
+          "interval": 1
+        }
+      ]
+    }
+  ],
+  "countermeasure": {
+    "coverage": {
+      "kind": "circle",
+      "radiusM": 2000,
+      "sourceLabel": "流程验收场景配置：模拟反制设备作用半径"
+    }
+  },
+  "targets": [
+    {
+      "id": "flow3-uav",
+      "name": "流程 3 无报备无人机",
+      "kind": "uav",
+      "deviceId": "acceptance-radar",
+      "secondaryDeviceId": "acceptance-5ga",
+      "path": [
+        [
+          510,
+          300
+        ],
+        [
+          520,
+          300
+        ]
+      ],
+      "height": 100,
+      "heightAgl": 60,
+      "altitudeDatum": "AMSL",
+      "speed": 3,
+      "probability": 0.99,
+      "count": 1,
+      "motionMode": "once",
+      "transport": "normalized",
+      "secondaryTransport": "normalized",
+      "uavSn": "SIM-ACC-20261008-FLOW3-UAV",
+      "planId": "",
+      "notificationBehavior": "none"
+    }
+  ],
+  "plans": [],
+  "zones": [
+    {
+      "id": "acceptance-prohibited",
+      "name": "流程验收禁飞区",
+      "kindCode": "PROHIBITED",
+      "points": [
+        [
+          500,
+          290
+        ],
+        [
+          535,
+          290
+        ],
+        [
+          535,
+          310
+        ],
+        [
+          500,
+          310
+        ]
+      ],
+      "min": 0,
+      "max": 150,
+      "altitudeDatum": "AMSL",
+      "start": "00:00",
+      "end": "23:59"
+    }
+  ],
+  "risks": [],
+  "fullchain": {
+    "enabled": true,
+    "categories": [],
+    "filing": {},
+    "airspaceLifecycle": false,
+    "acceptanceFlow": 3,
+    "operatorSetup": {},
+    "expectedChecks": [
+      "目标没有 planId；两台设备持续上报有效观测",
+      "目标位于禁飞区内；无已核验飞手时，平台记录不能发短信与电话的原因",
+      "启用的高风险与60秒观测规则全部满足且业务校验通过后自动反制，核对实际启停及移送、送达、签收回执"
+    ]
+  }
+}

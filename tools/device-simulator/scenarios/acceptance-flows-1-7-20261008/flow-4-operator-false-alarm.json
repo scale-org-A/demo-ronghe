@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "name": "流程 4 值班员核实为误报",
+  "duration": 5,
+  "sites": [
+    {
+      "id": "acceptance-site",
+      "name": "流程 1-7 模拟设备组",
+      "x": 450,
+      "y": 300,
+      "devices": [
+        {
+          "id": "acceptance-radar",
+          "name": "流程验收雷达",
+          "kind": "radar",
+          "health": "正常",
+          "heartbeat": "持续上报",
+          "interval": 1
+        },
+        {
+          "id": "acceptance-5ga",
+          "name": "流程验收 5G-A",
+          "kind": "5ga",
+          "health": "正常",
+          "heartbeat": "持续上报",
+          "interval": 1
+        },
+        {
+          "id": "acceptance-eo",
+          "name": "流程验收光电",
+          "kind": "eo",
+          "health": "正常",
+          "heartbeat": "持续上报",
+          "interval": 1
+        }
+      ]
+    }
+  ],
+  "countermeasure": {
+    "coverage": {
+      "kind": "circle",
+      "radiusM": 2000,
+      "sourceLabel": "流程验收场景配置：模拟反制设备作用半径"
+    }
+  },
+  "targets": [
+    {
+      "id": "flow4-uav",
+      "name": "流程 4 待人工核实无人机",
+      "kind": "uav",
+      "deviceId": "acceptance-radar",
+      "secondaryDeviceId": "acceptance-5ga",
+      "path": [
+        [
+          510,
+          300
+        ],
+        [
+          520,
+          300
+        ]
+      ],
+      "height": 100,
+      "heightAgl": 60,
+      "altitudeDatum": "AMSL",
+      "speed": 3,
+      "probability": 0.99,
+      "count": 1,
+      "motionMode": "once",
+      "transport": "normalized",
+      "secondaryTransport": "normalized",
+      "uavSn": "SIM-ACC-20261008-FLOW4-UAV",
+      "planId": "",
+      "notificationBehavior": "none",
+      "pilotPoint": [
+        508,
+        300
+      ]
+    }
+  ],
+  "plans": [],
+  "zones": [
+    {
+      "id": "acceptance-prohibited",
+      "name": "流程验收禁飞区",
+      "kindCode": "PROHIBITED",
+      "points": [
+        [
+          500,
+          290
+        ],
+        [
+          535,
+          290
+        ],
+        [
+          535,
+          310
+        ],
+        [
+          500,
+          310
+        ]
+      ],
+      "min": 0,
+      "max": 150,
+      "altitudeDatum": "AMSL",
+      "start": "00:00",
+      "end": "23:59"
+    }
+  ],
+  "risks": [],
+  "fullchain": {
+    "enabled": true,
+    "categories": [],
+    "filing": {},
+    "airspaceLifecycle": false,
+    "acceptanceFlow": 4,
+    "operatorSetup": {
+      "autoVerificationEnabled": false,
+      "restoreAfterRun": true
+    },
+    "expectedChecks": [
+      "先在规则管理停用自动核实，再启动本流程",
+      "告警保留为待人工核实，由值班员在业务页面核实为误报",
+      "核对无短信、电话、反制或移送；误报历史、今日统计和审计一致，结束后恢复核实规则",
+      "脚本不写误报、通知、反制或移送结果"
+    ]
+  }
+}

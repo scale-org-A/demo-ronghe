@@ -1,0 +1,100 @@
+
+/* 表单控件 */
+.field{display:flex;align-items:center;gap:6px}
+.field>label{color:var(--txt-2);font-size:13.5px;white-space:nowrap}
+input.ip,select.sel{
+  background:rgba(4,12,32,.8);border:1px solid var(--line);color:var(--txt);
+  border-radius:6px;padding:6px 10px;font-size:13.5px;outline:none;font-family:inherit;height:32px;
+}
+input.ip::placeholder{color:var(--txt-3)}
+input.ip:focus,select.sel:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(61,139,255,.18)}
+.search-input{display:flex;align-items:center;gap:7px;padding-left:10px;border:1px solid var(--line);border-radius:6px;background:rgba(4,12,32,.8);color:var(--txt-3)}
+.search-input:focus-within{border-color:var(--blue);box-shadow:0 0 0 2px rgba(61,139,255,.18)}
+.search-input>.svg-icon{width:16px;height:16px}
+.search-input>input.ip{border:0;background:transparent;padding-left:0;box-shadow:none}
+select.sel{cursor:pointer}
+select.sel option{background:#0a1a3f}
+.btn{
+  --btn-c:var(--blue);display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 15px;border-radius:6px;cursor:pointer;background:var(--input-bg);box-shadow:none;border:1px solid var(--control-line);color:var(--txt);font-size:13px;
+  font-family:inherit;transition:background-color .18s,border-color .18s,box-shadow .18s;white-space:nowrap;
+}
+a.btn{text-decoration:none}   /* 顶栏「大屏展示」等以 <a> 承载的按钮 */
+.svg-icon{width:1em;height:1em;display:inline-block;fill:none;stroke:currentColor;stroke-width:1.8;vertical-align:-.12em;flex:none}
+.btn>.svg-icon,.field-icon>.svg-icon{width:16px;height:16px}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:inherit;cursor:pointer}
+.icon-btn>.svg-icon{width:16px;height:16px}
+.inline-icon{display:inline-flex;align-items:center;gap:5px}
+.inline-icon>.svg-icon{width:15px;height:15px}
+.status-icon>.svg-icon{width:1em;height:1em}
+.btn:hover:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]){background:var(--surface-hover);border-color:var(--btn-c);box-shadow:none}
+.btn.pri{background:var(--action-blue);border-color:var(--blue);color:var(--action-text);box-shadow:none}
+.btn.pri:hover:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]){background:var(--action-hover);border-color:var(--blue)}
+.btn.danger{--btn-c:var(--red);background:var(--action-red);color:#fff}
+.btn.warn{--btn-c:var(--amber);background:var(--amber);color:var(--canvas)}
+.btn.success{--btn-c:var(--green);background:var(--green);color:var(--canvas)}
+.btn.warn:hover:not(:disabled),.btn.success:hover:not(:disabled){background:color-mix(in srgb,var(--btn-c) 85%,white);color:var(--canvas)}
+.btn.ghost{background:color-mix(in srgb,var(--blue) 8%,var(--surface-1));color:var(--blue);box-shadow:none}
+.btn:active:not(:disabled):not([aria-disabled="true"]){box-shadow:inset 0 2px 6px rgba(0,0,0,.3)}
+.btn[aria-busy="true"],.btn.is-loading{cursor:progress;border-style:dashed;box-shadow:none}
+.btn:disabled,.btn[disabled],.btn[aria-disabled="true"]{opacity:1;background:var(--surface-2);border-color:var(--line);color:var(--txt-3);box-shadow:none;cursor:not-allowed}
+.btn:disabled>.svg-icon{opacity:.45}
+.btn.big{height:38px;font-size:14px;padding:0 18px}
+/* 工具栏两段式（决策 12-15）：左边筛选项区，右边动作区。
+   平铺 .field 与按钮时，控件一换行就把按钮和说明文字挤成孤行，读的人分不清哪一行是筛选、哪一行是操作。 */
+.toolbar{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--line-2)}
+.toolbar-fields{display:flex;align-items:center;gap:inherit;flex-wrap:wrap;flex:1 1 auto;min-width:0}
+/* 动作区整组靠右且不内部换行：按钮与它的说明文字必须待在同一行，否则又会出现孤行。 */
+.toolbar-actions{display:flex;align-items:center;justify-content:flex-end;gap:inherit;flex-wrap:nowrap;flex:0 0 auto;max-width:100%;margin-left:auto}
+.toolbar-note{font-size:11.5px;color:var(--txt-3);white-space:nowrap}
+/* 控件宽度全站统一：各页各写一个宽度正是换行位置对不齐的根因。 */
+.toolbar .field .n-select{width:144px}
+.toolbar .field .n-input{min-width:160px;max-width:220px}
+.toolbar .field .n-date-picker{width:300px}
+/* 字符串模板里的原生 input 被桥接成 naive 控件后没有 .field 包裹，会吃到通用的 flex:1 1 8.5em 一路撑满、
+   独占一行（证据台账的"编号 / 文件名"就是 618px）。工具栏里按同一套宽度约束，能与下拉同行就同行。 */
+.toolbar .naive-control-bridge:not(.is-check){flex:0 1 auto;min-width:160px;max-width:220px}
+
+/* 字符串表单桥接到 Naive 组件后，原节点仅作取值代理 */
+.naive-control-bridge{display:inline-flex;min-width:0;vertical-align:middle}
+.naive-control-bridge:not(.is-check){flex:1 1 8.5em;min-width:8.5em}
+.naive-control-bridge.is-check{flex:none;width:auto;align-items:center}
+.naive-control-bridge>.n-config-provider,.naive-control-bridge .n-input,.naive-control-bridge .n-select{width:100%}
+.naive-control-bridge.is-check .n-checkbox,.naive-control-bridge.is-check .n-radio{margin:0}
+.native-control-proxy{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;opacity:0!important;pointer-events:none!important}
+td.ck .naive-control-bridge,th.ck .naive-control-bridge{display:flex;justify-content:center;flex:none}
+.chk .naive-control-bridge{margin-top:1px}
+
+
+/* 分页 */
+.pager{display:flex;align-items:center;gap:8px;justify-content:flex-end;width:max-content;max-width:100%;margin-left:auto;padding:10px;color:var(--txt-2);font-size:13px;flex:none;flex-wrap:wrap}
+.pager>span{white-space:nowrap;flex:none}
+/* 每页条数控件固定宽度，覆盖 legacy 桥接层用于普通筛选项的拉伸与最小宽度。 */
+.pager>.naive-control-bridge:not(.is-check){flex:0 0 104px;width:104px;min-width:104px!important;height:auto!important}
+.pager .n-pagination{max-width:100%;justify-content:flex-end;flex-wrap:wrap;row-gap:8px}
+.pager .n-pagination>.n-select{flex:0 0 104px;width:104px;min-width:104px}
+.pager .n-pagination-prefix,.pager .n-pagination-suffix{white-space:nowrap}
+.pager .pg{min-width:26px;height:26px;padding:0 6px;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);border-radius:4px;cursor:pointer}
+.pager .pg:hover{border-color:var(--blue);color:#fff}
+.pager .pg.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.pager .pg.dis{opacity:.35;cursor:not-allowed}
+.pager .pg.dis:hover{border-color:var(--line);color:var(--txt-2)}
+
+.btn.pri:active:not(:disabled):not([aria-disabled="true"]){background:var(--action-pressed);color:var(--action-text)}
+.btn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+
+/* Demo 控件配色，保留现有尺寸、换行和禁用逻辑；大屏不使用本覆盖。 */
+body:not([data-page="bigscreen"]) :is(.btn,input.ip,select.sel,.search-input){border-radius:var(--control-radius)}
+body:not([data-page="bigscreen"]) .btn{background:var(--button-bg);border-color:var(--button-line);color:var(--button-text)}
+body:not([data-page="bigscreen"]) .btn:hover:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]){background:var(--button-hover);color:var(--action-text)}
+body:not([data-page="bigscreen"]) :is(.btn.pri,.n-button--primary-type){background:var(--action-gradient);border-color:var(--action-border);color:var(--action-text)}
+body:not([data-page="bigscreen"]) .btn.pri:hover:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]){background:var(--action-gradient);filter:brightness(1.15)}
+body:not([data-page="bigscreen"]) .btn.ghost{background:transparent}
+body:not([data-page="bigscreen"]) .btn:is(.danger,.warn,.success){background:color-mix(in srgb,var(--btn-c) 16%,transparent);border-color:color-mix(in srgb,var(--btn-c) 50%,transparent)}
+body:not([data-page="bigscreen"]) .btn.danger{color:var(--tag-red-text)}
+body:not([data-page="bigscreen"]) .btn.warn{color:var(--tag-amber-text)}
+body:not([data-page="bigscreen"]) .btn.success{color:var(--tag-green-text)}
+body:not([data-page="bigscreen"]) .btn:is(.danger,.warn,.success):hover:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]){background:color-mix(in srgb,var(--btn-c) 34%,transparent);color:var(--action-text)}
+body:not([data-page="bigscreen"]) .btn:is(:disabled,[disabled],[aria-disabled="true"]){opacity:.4;cursor:not-allowed;filter:none}
+body:not([data-page="bigscreen"]) :is(input.ip,select.sel,.search-input):focus-within{border-color:var(--blue);box-shadow:var(--focus-ring)}
+body:not([data-page="bigscreen"]) select.sel option{background:var(--surface-2)}

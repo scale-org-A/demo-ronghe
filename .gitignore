@@ -1,0 +1,34 @@
+node_modules/
+.npm-cache/
+dist/
+*.log
+.DS_Store
+.env.local
+.env.*.local
+.env.integration
+.dev/
+dongying-demo
+
+# backend
+server/target/
+server/.mvn/wrapper/maven-wrapper.jar
+data/evidence/
+server/data/
+.env
+server/scripts/__pycache__/
+server/scripts/mqtt_*.py
+server/scripts/pending-migrations/
+
+# 本地 MQTT 测试说明与截图，不入库
+docs/测试证据/
+docs/MQTT*.md
+
+# Word/WPS 临时锁文件
+**/.~*
+
+# Playwright 产物（阶段 15 E2E）
+dongying-vue/test-results/
+dongying-vue/playwright-report/
+
+# Offline map packages are runtime data managed by the administration service.
+map-data/

@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "coordinate_system": "WGS84",
+  "duration": 6.0,
+  "sites": [
+    {
+      "id": "site-acceptance-flow9",
+      "name": "观测设备组",
+      "x": 405.85311209528163,
+      "y": 322.4577793747703,
+      "coordinate_system": "WGS84",
+      "devices": [
+        {
+          "id": "radar-acceptance-flow9",
+          "name": "流程 9 模拟雷达",
+          "kind": "radar",
+          "health": "正常",
+          "heartbeat": "持续上报",
+          "interval": 1,
+          "coverage": {
+            "kind": "circle",
+            "radiusM": 2500,
+            "sourceLabel": "流程9入区航线雷达范围（模拟参数）"
+          }
+        },
+        {
+          "id": "tdoa-acceptance-flow9",
+          "name": "流程 9 模拟 TDOA",
+          "kind": "tdoa",
+          "health": "正常",
+          "heartbeat": "持续上报",
+          "interval": 1,
+          "coverage": {
+            "kind": "circle",
+            "radiusM": 2500,
+            "sourceLabel": "流程9入区航线TDOA范围（模拟参数）"
+          }
+        },
+        {
+          "id": "eo-acceptance-flow9",
+          "name": "流程 9 模拟光电",
+          "kind": "eo",
+          "health": "正常",
+          "heartbeat": "持续上报",
+          "interval": 1,
+          "coverage": {
+            "kind": "sector",
+            "rangeM": 2400,
+            "azimuthDeg": 0,
+            "fovDeg": 220,
+            "sourceLabel": "流程9模拟光电范围（模拟参数）"
+          }
+        }
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "prohibited-rectangle-v2-acceptance-flow9",
+      "name": "禁飞区 · 矩形内禁止飞行",
+      "kindCode": "PROHIBITED",
+      "coordinate_system": "WGS84",
+      "points": [
+        [
+          419.9999999999685,
+          344.9155587495885
+        ],
+        [
+          504.8813274280898,
+          344.9155587495885
+        ],
+        [
+          504.8813274280898,
+          255.0844412504342
+        ],
+        [
+          419.9999999999685,
+          255.0844412504342
+        ]
+      ],
+      "holes": [],
+      "min": 0,
+      "max": 300,
+      "altitudeDatum": "AMSL",
+      "start": "00:00",
+      "end": "23:59"
+    }
+  ],
+  "risks": [],
+  "fullchain": {
+    "enabled": true,
+    "categories": [],
+    "filing": {},
+    "airspaceLifecycle": false,
+    "acceptanceFlow": 9,
+    "predictionVariant": "enter",
+    "expectedChecks": [
+      "仅本地模拟目标显示+10／20／30／60／90／120秒预测；真实目标维持原10／20／30秒预测",
+      "预警由平台按有效新实测计算；仅在当前依据有效时人工核实，再查看短信和预测专用电话回执",
+      "有效预警自动排队光电观察；选中无人机点实时视频，收到跟踪回执且媒体就绪后显示带模拟标识的视频",
+      "反制须由有权限人员人工发起，通知、授权、启停均以平台实际结果为准",
+      "无人机继续飞入区内并停留；在关联实测告警办理人工反制，通知与处置按同次风险防重",
+      "持续上报到场景结束；沿既有流程撤销本场景空域并保留历史"
+    ]
+  },
+  "name": "流程 9 · 继续入区",
+  "targets": [
+    {
+      "id": "uav-acceptance-flow9-enter",
+      "name": "演示无人机",
+      "kind": "uav",
+      "coordinate_system": "WGS84",
+      "deviceId": "radar-acceptance-flow9",
+      "secondaryDeviceId": "tdoa-acceptance-flow9",
+      "transport": "normalized",
+      "secondaryTransport": "auto",
+      "motionMode": "once",
+      "path": [
+        [
+          193.6497935249785,
+          300.00000000001137
+        ],
+        [
+          462.44066371402914,
+          300.00000000001137
+        ]
+      ],
+      "height": 100,
+      "heightAgl": 80,
+      "altitudeDatum": "AMSL",
+      "speed": 30,
+      "count": 1,
+      "probability": 0.99,
+      "planId": "route-acceptance-flow9-enter",
+      "pilotPoint": [
+        405.85311209528163,
+        322.4577793747703
+      ],
+      "notificationBehavior": "none"
+    }
+  ],
+  "plans": [
+    {
+      "id": "route-acceptance-flow9-enter",
+      "name": "配套航线",
+      "coordinate_system": "WGS84",
+      "points": [
+        [
+          193.6497935249785,
+          300.00000000001137
+        ],
+        [
+          462.44066371402914,
+          300.00000000001137
+        ]
+      ],
+      "min": 20,
+      "max": 150,
+      "width": 200,
+      "start": "00:00",
+      "end": "23:59",
+      "timeMode": "current",
+      "altitudeDatum": "AMSL"
+    }
+  ],
+  "mapGuide": {
+    "title": "路线导读",
+    "compactPaths": true,
+    "markers": [
+      {
+        "id": "start",
+        "role": "start",
+        "label": "① 起点 · 向右飞行",
+        "point": [
+          193.6497935249785,
+          300.00000000001137
+        ]
+      },
+      {
+        "id": "entry",
+        "role": "entry",
+        "label": "② 穿过边界入区",
+        "point": [
+          419.9999999999685,
+          300.00000000001137
+        ]
+      },
+      {
+        "id": "hold",
+        "role": "end",
+        "label": "③ 区内停留",
+        "point": [
+          462.44066371402914,
+          300.00000000001137
+        ]
+      }
+    ],
+    "directions": [
+      {
+        "from": [
+          193.6497935249785,
+          300.00000000001137
+        ],
+        "to": [
+          462.44066371402914,
+          300.00000000001137
+        ]
+      }
+    ]
+  },
+  "sceneGuide": {
+    "summary": "从左向右接近 → 穿过矩形边界 → 区内停留，在平台人工办理反制。",
+    "stages": [
+      {
+        "at_seconds": 0,
+        "label": "① 直线接近",
+        "description": "打开融合感知，查看模拟目标未来10、20、30、60、90、120秒预测。"
+      },
+      {
+        "at_seconds": 10,
+        "label": "② 留意提前预警",
+        "description": "进入预测窗口。有效预警触发光电观察，查看实时视频；按流程完成人工核实和反制。"
+      },
+      {
+        "at_seconds": 80.0,
+        "label": "③ 飞入禁飞区",
+        "description": "查看平台关联的实测入区告警，按当前资格人工办理反制。"
+      },
+      {
+        "at_seconds": 95.0,
+        "label": "④ 区内停留",
+        "description": "持续上报位置，留出核实、申请审批及执行时间；查看实际启停回执。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,316 @@
+/* 主题 token 唯一真源。Naive UI 通过 src/ui/theme.js 运行时读取这些变量。
+   不要在 Vue 主题配置或组件里手抄色值；新全局变量加在这里。 */
+:root{
+  /* 2026-09-27 用户纠正：地图恢复主题调整前的独立配色，不跟随页面宝蓝主题。
+     陆地、植被、城区与水面保留原明暗层级；业务标注和几何不变。 */
+  --map-background:#061a3d;
+  --map-land:#10295a;
+  --map-green:#0e3446;
+  --map-forest:#124238;
+  --map-wetland:#1e4150;
+  --map-urban:#234f92;
+  --map-urban-dense:#2d62b0;
+  --map-building:#3a78cc;
+  --map-water:#1a55b8;
+  --map-water-line:#3f8ff0;
+  --map-road:#3378c8;
+  --map-road-major:#62aef5;
+  --map-road-highway:#a6dcff;
+  --map-road-casing:#0a1e45;
+  --map-boundary:#2f63a8;
+  --map-label:#dbe9fb;        /* 市/区县名 */
+  --map-label-muted:#93b6df;  /* 乡镇名/道路名 */
+  --map-halo:#071a3c;         /* 文字底框色（宽 halo 当底框） */
+  --map-grid:rgba(57,112,152,.16);
+  --map-glow:rgba(80,160,240,.22);   /* 路网/城区光晕 */
+  --map-shade:rgba(3,10,36,.55);     /* 程序化山影的背光面 */
+  --map-highlight:rgba(150,200,255,.12); /* 程序化山影的受光面：压低，向光坡刷太多白会让整图发乌 */
+  /* 用户确认：无框鲜彩设备、目标、设施；类别色与状态、航迹色分离。 */
+  --icon-alarm: #ff243b;
+  --icon-radar:#00d982;
+  --icon-eo:#ff941a;
+  --icon-tdoa:#a64bff;
+  --icon-aoa:#9752ff;
+  --icon-5ga:#00baff;
+  --icon-spec:#00ccd9;
+  --icon-cm:#ff625c;
+  --icon-dec:#ffb300;
+  --icon-ifr:#ff4f40;
+  --icon-cv:#159eff;
+  --icon-isrs:#00c8c7;
+  --icon-dcd:#a24dff;
+  --icon-bsc:#ffc400;
+  --icon-rid:#00b5ff;
+  --icon-fusion:#168fff;
+  --icon-weather:#3bc4ff;
+  --icon-uav:#00b8ff;
+  --icon-bird:#00dba9;
+  --icon-balloon:#b958ff;
+  --icon-kite:#ff9a19;
+  --icon-lantern:#ffc43a;
+  --icon-nest:#139eff;
+  --icon-unknown:#b067ff;
+  --icon-unknown-device:#20c9fa;
+
+  /* 2026-09-29 新参考图：深藏蓝实底、细蓝边框、局部亮蓝；大屏与地图独立。 */
+  --canvas:#060d20;
+  --surface-1:#08122c;
+  --surface-2:#0b1533;
+  --surface-3:#102043;
+  --surface-hover:#102449;
+  --input-bg:#08152f;
+  --surface-selected:#12294f;
+  --nav-selected:var(--surface-selected);
+  --control-line:#315889;
+  --action-hover:#1c64c4;
+  --action-pressed:#124993;
+  --action-text:#ffffff;
+  --focus-ring:0 0 0 2px rgba(76,157,255,.25);
+  --bg-0:var(--canvas);
+  --bg-1:var(--surface-1);
+  --bg-2:var(--surface-2);
+  --bg-3:var(--surface-3);
+  --panel:var(--surface-2);
+  --panel-2:var(--surface-2);
+  --line:#1b3966;
+  --line-2:#172d51;
+  --txt:#e6eeff;
+  --txt-2:#aec2e2;
+  --txt-3:#91a9cd;
+  --blue:#3b8cff;
+  --cyan:#20cbe5;
+  --green:#36edac;
+  --amber:#ffcf52;
+  --orange:#ff9b45;
+  --red:#ff647e;
+  --purple:#b58aff;
+  --pink:#ff7bc8;
+  --indigo:#939bff;
+  --gray:#95a8c4;
+  --action-blue:#1858b0;
+  --action-red:#ba2949;
+  --page-accent:var(--blue);
+  --shadow:0 8px 24px rgba(0,5,32,.22);
+  --shadow-soft:none;
+  /* 保留渐变变量名兼容旧消费者；同色渐变使 background-image 用法也呈现实色。 */
+  --highlight:transparent;
+  --glow-blue:transparent;
+  --glow-cyan:transparent;
+  --surface-gradient:linear-gradient(var(--surface-2),var(--surface-2));
+  --header-gradient:linear-gradient(var(--surface-1),var(--surface-1));
+  --kpi-gradient:linear-gradient(180deg,#10264b 0%,#0b1733 64%,#0b1533);
+  --scroll-thumb:#36577f;
+  --scrim:rgba(2,6,18,.68);
+  --brand-gradient:none;
+  --kpi-art-overlay:none;
+  --action-gradient:var(--action-blue);
+  --table-head-gradient:linear-gradient(#0d1c3b,#0d1c3b);
+  --ambient-gradient:none;
+  --chart-grid:rgba(90,133,191,.13);
+  --chart-axis:rgba(90,133,191,.3);
+  --chart-tooltip:var(--surface-3);
+  --chart-border:var(--surface-2);
+  --chart-caption:var(--txt-3);
+  --chart-label:var(--txt-2);
+  --chart-legend:var(--txt-2);
+  --chart-value:var(--txt);
+  --chart-detail:var(--txt);
+  --login-overlay:linear-gradient(100deg,rgba(6,13,32,.70),rgba(8,18,44,.45) 48%,rgba(6,13,32,.84));
+  --login-background-filter:brightness(.62) saturate(.75);
+  --r:6px;
+  --header-h:64px;
+  --nav-w:176px;
+  --gap:12px;
+  /* 用户裁定（2026-09-06）：表格正文 16px 过大，收紧到 13px；细节文字与紧凑密度同步下调。 */
+  --table-font-size:13px;
+  --table-compact-font-size:12.25px;
+  --table-detail-font-size:11.5px;
+  /* 登录与修改密码沿用独立变量，与业务页共用深蓝高光色系。 */
+  --login-card:var(--surface-gradient);
+  --login-input:var(--input-bg);
+  --login-line:var(--control-line);
+  --login-text:var(--txt);
+  --login-muted:var(--txt-2);
+  --login-action:var(--action-blue);
+  --login-action-hover:var(--action-hover);
+  --login-action-pressed:var(--action-pressed);
+  --login-link:var(--cyan);
+  --login-error:#ffb8bd;
+  --login-shadow:var(--shadow);
+}
+
+/* 2026-09-29：普通业务页严格采用 demo-0826 配色；大屏与地图各自独立。 */
+:root:not(:has(body[data-page="bigscreen"])){
+  --canvas:#04091c;
+  --surface-1:#071231;
+  --surface-2:#0a1a3f;
+  --surface-3:#0d2350;
+  --surface-hover:rgba(61,139,255,.10);
+  --surface-selected:rgba(61,139,255,.18);
+  --panel:rgba(10,26,63,.72);
+  --panel-2:rgba(8,20,50,.55);
+  --surface-gradient:var(--panel);
+  --line:rgba(64,158,255,.22);
+  --line-2:rgba(64,158,255,.12);
+  --control-line:var(--line);
+  --txt:#e6f0ff;
+  --txt-2:#9fb6d9;
+  --txt-3:#6c86ad;
+  --blue:#3d8bff;
+  --cyan:#22d3ee;
+  --green:#2fd06e;
+  --amber:#ffb020;
+  --orange:#ff8b3d;
+  --red:#ff4d5e;
+  --purple:#a97bff;
+  --pink:#ff5fa2;
+  --gray:#8ca0be;
+  --action-blue:#3d8bff;
+  --action-hover:#5398ff;
+  --action-pressed:#2f6fe0;
+  --action-red:rgba(255,77,94,.16);
+  --action-gradient:linear-gradient(135deg,#2f6fe0,#3d8bff);
+  --action-border:#4d97ff;
+  --input-bg:rgba(4,12,32,.8);
+  --button-bg:rgba(61,139,255,.14);
+  --button-hover:rgba(61,139,255,.30);
+  --button-line:rgba(61,139,255,.42);
+  --button-text:#bcd6ff;
+  --focus-ring:0 0 0 2px rgba(61,139,255,.18);
+  --header-gradient:linear-gradient(90deg,rgba(9,24,60,.95),rgba(7,18,45,.85));
+  --sidebar-gradient:linear-gradient(180deg,rgba(8,20,50,.85),rgba(5,12,32,.85));
+  --nav-selected:linear-gradient(90deg,rgba(61,139,255,.30),rgba(61,139,255,.06));
+  --nav-selected-line:rgba(61,139,255,.45);
+  --brand-gradient:linear-gradient(90deg,#8fd0ff,#e6f0ff);
+  --avatar-gradient:linear-gradient(135deg,#3d8bff,#22d3ee);
+  --kpi-gradient:linear-gradient(135deg,rgba(13,35,80,.9),rgba(8,20,50,.75));
+  --kpi-art-overlay:radial-gradient(120px 60px at 100% 0%,rgba(61,139,255,.16),transparent 70%);
+  --table-head-gradient:#13294e;
+  --table-heading:#bcd6ff;
+  --table-line:rgba(64,158,255,.08);
+  --ambient-gradient:radial-gradient(1200px 700px at 15% -10%,rgba(41,98,255,.20),transparent 60%),radial-gradient(1000px 600px at 100% 0%,rgba(34,211,238,.12),transparent 55%),linear-gradient(180deg,#04091c 0%,#061029 40%,#04091c 100%);
+  --shadow:0 8px 32px rgba(0,0,0,.45);
+  --chart-grid:rgba(64,158,255,.12);
+  --chart-axis:rgba(64,158,255,.22);
+  --chart-tooltip:#0a1a3f;
+  --tag-red-text:#ff8b95;
+  --tag-orange-text:#ffb083;
+  --tag-amber-text:#ffd07a;
+  --tag-green-text:#79e5a5;
+  --tag-blue-text:#8fbaff;
+  --tag-cyan-text:#79e6f6;
+  --tag-purple-text:#c8adff;
+  --tag-gray-text:#a8bcd8;
+  --link-hover:#7fb4ff;
+  --modal-base:#0b1e4a;
+  --modal-gradient:linear-gradient(180deg,#0b1e4a,#071231);
+  --modal-line:rgba(64,158,255,.45);
+  --toast-bg:rgba(11,30,74,.97);
+  --mask-bg:rgba(2,6,18,.72);
+  --scroll-thumb:rgba(90,150,220,.45);
+  --scroll-hover:rgba(120,180,255,.75);
+  --scroll-track:rgba(255,255,255,.04);
+  --r:8px;
+  --control-radius:5px;
+}
+
+/* 路由标识来自 router.afterEach；图表与组件均读取同一个根节点色值。 */
+:root:has(body[data-page="bigscreen"]){
+  /* 仅数据大屏使用参考图样式：深靛蓝底、宝蓝面板与青蓝高亮；状态与地图色独立保留。 */
+  --canvas:#071549;
+  --surface-1:#081b60;
+  --surface-2:#0a226e;
+  --surface-3:#123a8c;
+  --surface-hover:#104ad0;
+  --input-bg:#071d75;
+  --surface-selected:#0a4fcc;
+  --nav-selected:linear-gradient(90deg,#087fea,#0a3cba 58%,#092890);
+  --control-line:#298df1;
+  --action-hover:#2374ed;
+  --action-pressed:#104cb5;
+  --action-text:#f3faff;
+  --focus-ring:0 0 0 2px rgba(41,222,255,.30);
+  --bg-0:var(--canvas);
+  --bg-1:var(--surface-1);
+  --bg-2:var(--surface-2);
+  --bg-3:var(--surface-3);
+  --panel:var(--surface-2);
+  --panel-2:var(--surface-2);
+  --line:#2457a0;
+  --line-2:#193879;
+  /* 2026-09-29：降曝光后小幅回调底色与装饰亮度，保留克制光晕；正文、状态及地图色不变。 */
+  --bs-panel-outline:#244f9b;
+  --bs-panel-highlight:#7cf9ff;
+  --bs-panel-ribbon:#007aff;
+  --bs-risk-ring:#004bd6;
+  --bs-screen-grid:linear-gradient(rgba(43,91,175,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(43,91,175,.16) 1px,transparent 1px);
+  --bs-header-fill:linear-gradient(90deg,#091a4c,#143b93 50%,#091a4c);
+  --bs-title-shade:linear-gradient(rgba(6,19,68,.32),rgba(6,19,68,.32));
+  --bs-panel-fill:linear-gradient(115deg,#0c2573 0%,#0a1e63 70%,#0d297a);
+  --bs-kpi-fill:linear-gradient(90deg,#16408c,#0b1e60 18%,#0b1e60 82%,#16408c);
+  --bs-summary-fill:linear-gradient(110deg,#113280,#0b1e5c);
+  --bs-orbit-fill:radial-gradient(ellipse at 50% 82%,rgba(35,121,183,.45),transparent 60%),linear-gradient(145deg,#184888,#0b245d 65%,#173c7c);
+  --txt:#edf8ff;
+  --txt-2:#c5e3ff;
+  --txt-3:#a9c9ff;
+  --blue:#00baff;
+  --cyan:#00eeff;
+  --green:#36edac;
+  --amber:#ffdf25;
+  --orange:#ff9b45;
+  --red:#ff246a;
+  --purple:#b58aff;
+  --pink:#ff7bc8;
+  --indigo:#939bff;
+  --gray:#95a8c4;
+  --action-blue:#1262d6;
+  --action-red:#ba2949;
+  --page-accent:var(--blue);
+  --shadow:0 8px 24px rgba(0,4,42,.38),0 0 14px rgba(0,126,255,.16);
+  --shadow-soft:none;
+  --highlight:rgba(48,224,255,.32);
+  --glow-blue:rgba(45,100,191,.07);
+  --glow-cyan:rgba(64,178,208,.09);
+  --surface-gradient:linear-gradient(135deg,#0b36b2 0%,#092b9e 42%,#071c79 100%);
+  --header-gradient:linear-gradient(180deg,#0760ed 0%,#0644d0 54%,#082594 100%);
+  --panel-header-gradient:linear-gradient(90deg,#087fde 0%,#0642bc 24%,#092b98 68%,#081f80 100%);
+  --panel-heading-shadow:none;
+  --panel-edge:linear-gradient(90deg,var(--cyan),#148cff 34%,transparent 85%);
+  --grid-pattern:linear-gradient(rgba(41,143,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(41,143,255,.09) 1px,transparent 1px);
+  --kpi-gradient:radial-gradient(ellipse at 50% 110%,rgba(0,154,255,.38),transparent 65%),var(--surface-gradient);
+  --brand-gradient:none;
+  --kpi-art-overlay:none;
+  --action-gradient:linear-gradient(180deg,#087df0,#084dc9);
+  --table-head-gradient:linear-gradient(180deg,#0a46bc,#092e98);
+  --ambient-gradient:radial-gradient(ellipse at 50% 0%,rgba(0,100,255,.28),transparent 65%);
+  --chart-grid:rgba(95,172,255,.18);
+  --chart-axis:rgba(95,172,255,.38);
+  --chart-tooltip:#0b247f;
+  --chart-border:#0b192a;
+  --chart-caption:#6c86ad;
+  --chart-label:#8ba3c7;
+  --chart-legend:#9fb6d9;
+  --chart-value:#cfe0f8;
+  --chart-detail:#e6f0ff;
+  --login-overlay:linear-gradient(100deg,rgba(5,21,104,.78),rgba(5,35,139,.62) 48%,rgba(5,17,85,.88)),radial-gradient(ellipse at 75% 45%,rgba(38,229,255,.2),transparent 58%);
+  --r:3px;
+  --header-h:64px;
+  --nav-w:176px;
+  --gap:12px;
+  /* 用户裁定（2026-09-06）：表格正文 16px 过大，收紧到 13px；细节文字与紧凑密度同步下调。 */
+  --table-font-size:13px;
+  --table-compact-font-size:12.25px;
+  --table-detail-font-size:11.5px;
+  /* 登录与修改密码沿用独立变量，与业务页共用深蓝高光色系。 */
+  --login-card:var(--surface-gradient);
+  --login-input:var(--input-bg);
+  --login-line:rgba(80,200,255,.52);
+  --login-text:#f3f7fd;
+  --login-muted:#c0d8f2;
+  --login-action:#0865e8;
+  --login-action-hover:#247cf4;
+  --login-action-pressed:#0954bb;
+  --login-link:#66deff;
+  --login-error:#ffb8bd;
+  --login-shadow:var(--shadow);
+}
